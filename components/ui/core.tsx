@@ -13,7 +13,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className = '', variant = 'primary', size = 'md', isLoading, leftIcon, rightIcon, children, ...props }, ref) => {
+  ({ className = '', variant = 'primary', size = 'md', isLoading, leftIcon, rightIcon, children, onAnimationStart, onDragStart, onDragEnd, onDrag, ...props }, ref) => {
     const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0F] disabled:opacity-40 disabled:pointer-events-none cursor-pointer';
     
     const variants = {
@@ -30,8 +30,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       lg: 'px-6 py-3.5 text-md gap-2.5',
     };
 
+    const MotionButton = motion.button as React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { whileTap?: object; ref?: React.Ref<HTMLButtonElement> }>;
+
     return (
-      <motion.button
+      <MotionButton
         ref={ref}
         whileTap={{ scale: 0.98 }}
         className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
@@ -46,7 +48,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {!isLoading && leftIcon && <span className="shrink-0">{leftIcon}</span>}
         <span>{children}</span>
         {!isLoading && rightIcon && <span className="shrink-0">{rightIcon}</span>}
-      </motion.button>
+      </MotionButton>
     );
   }
 );
